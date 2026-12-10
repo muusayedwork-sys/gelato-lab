@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.env*
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.vs/
+*backup*

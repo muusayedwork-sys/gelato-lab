@@ -1,0 +1,3632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gelato Lab — Artisan Gelato Coupes</title>
+    <meta
+      name="description"
+      content="Artisan small-batch gelato served in keepsake porcelain and stoneware coupes. Explore five seasonal botanical and patisserie flavours."
+    />
+    <meta name="author" content="Muu Sayed" />
+    <meta property="og:title" content="Gelato Lab — Artisan Gelato Coupes" />
+    <meta
+      property="og:description"
+      content="Artisan small-batch gelato served in keepsake porcelain and stoneware coupes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E8A0B4' stroke='%234A1F33' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FAF8F5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --u: 1px;
+        --hs: 900;
+        --bg: #E8A0B4;
+        --ink: #4A1F33;
+        --ink-2: #9C8FD0;
+        --ink-3: #EBD98A;
+        --copy-top: 455;
+        --title-top: 632;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        background: var(--bg);
+        font-family: "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* 68 Light-Leak — cinematic colour veils wash diagonally through the word */
+      .fx-lightleak {
+        position: relative;
+        display: inline-block;
+        font: 600 34px / 1.05 "JetBrains Mono", monospace;
+        letter-spacing: 0.1em;
+        color: var(--ink);
+        isolation: isolate;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .fx-lightleak::before,
+      .fx-lightleak::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        mix-blend-mode: screen;
+      }
+
+      .fx-lightleak::before {
+        background: linear-gradient(
+            118deg,
+            transparent 12%,
+            #E8A0B4 34%,
+            #EBD98A 44%,
+            #ffffff 48%,
+            transparent 62%
+          )
+          120% 0 / 240% 100%;
+        filter: blur(0.35px);
+        animation: fx-lightleak-a 4.4s ease-in-out infinite;
+      }
+
+      .fx-lightleak::after {
+        background: linear-gradient(
+            248deg,
+            transparent 18%,
+            var(--ink-3) 38%,
+            var(--ink-2) 48%,
+            transparent 68%
+          )
+          -20% 0 / 240% 100%;
+        opacity: 0.9;
+        animation: fx-lightleak-b 5.6s ease-in-out infinite;
+      }
+
+      @keyframes fx-lightleak-a {
+        0%,
+        100% {
+          background-position: 130% 0;
+          opacity: 0.12;
+        }
+        42% {
+          background-position: -30% 0;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fx-lightleak-b {
+        0%,
+        100% {
+          background-position: -30% 0;
+          opacity: 0.1;
+        }
+        55% {
+          background-position: 130% 0;
+          opacity: 0.95;
+        }
+      }
+
+      /* HERO SECTION */
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 540px;
+        overflow: hidden;
+        background: var(--bg);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
+      .hero.ready {
+        opacity: 1;
+      }
+
+      .waves {
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+        pointer-events: none;
+        background-repeat: repeat;
+        background-size: calc(120 * var(--u)) calc(28 * var(--u));
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.16)' stroke-width='1.1'/%3E%3C/svg%3E");
+      }
+
+      .stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(1440 * var(--u));
+        height: calc(900 * var(--u));
+        transform: translate(-50%, -50%);
+      }
+
+      body.portrait .stage {
+        width: calc(390 * var(--u));
+        height: calc(var(--hs) * var(--u));
+      }
+
+      .ring-shadow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 1;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        border-radius: 50%;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .title {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(632 * var(--u));
+        z-index: 3;
+        margin: 0;
+        font-family: "Dela Gothic One", sans-serif;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: var(--ink);
+        user-select: none;
+        pointer-events: none;
+      }
+
+      body.portrait .title {
+        left: 50%;
+        top: calc(var(--title-top) * var(--u));
+        transform: translateX(-50%);
+      }
+
+      .coupe-shadow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+        transform-origin: center center;
+        background: radial-gradient(
+          circle,
+          rgba(25, 12, 45, 0.30) 0%,
+          rgba(25, 12, 45, 0.14) 48%,
+          transparent 70%
+        );
+      }
+
+      .coupe {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: center center;
+        will-change: transform;
+        user-select: none;
+        -webkit-user-drag: none;
+        display: block;
+      }
+
+      .prop {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 6;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        transform-origin: center center;
+        filter: drop-shadow(0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(25, 12, 45, 0.22));
+      }
+
+      .eyebrow {
+        position: absolute;
+        left: calc(158 * var(--u));
+        top: calc(455 * var(--u));
+        z-index: 6;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: max(9px, calc(15 * var(--u)));
+        letter-spacing: 0.42em;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: calc(18 * var(--u));
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        width: calc(64 * var(--u));
+        height: calc(1.5 * var(--u));
+        background: currentColor;
+        flex-shrink: 0;
+      }
+
+      .eyebrow::after {
+        margin-left: calc(-6 * var(--u));
+      }
+
+      body.portrait .eyebrow {
+        left: 50%;
+        top: calc(var(--copy-top) * var(--u));
+        transform: translateX(-50%);
+        font-size: max(9px, calc(12 * var(--u)));
+        gap: calc(12 * var(--u));
+      }
+
+      body.portrait .eyebrow::before,
+      body.portrait .eyebrow::after {
+        width: calc(40 * var(--u));
+      }
+
+      body.portrait .eyebrow::after {
+        margin-left: calc(-5 * var(--u));
+      }
+
+      .flavour {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(497 * var(--u));
+        z-index: 6;
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: max(11px, calc(21 * var(--u)));
+        line-height: 1.28;
+        letter-spacing: 0.2em;
+        color: var(--ink);
+        will-change: transform, opacity;
+      }
+
+      body.portrait .flavour {
+        left: 0;
+        right: 0;
+        top: calc((var(--copy-top) + 30) * var(--u));
+        text-align: center;
+        font-size: max(11px, calc(17 * var(--u)));
+      }
+
+      .buy {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(572 * var(--u));
+        width: calc(156 * var(--u));
+        height: calc(50 * var(--u));
+        z-index: 6;
+        border: calc(2 * var(--u)) solid var(--ink);
+        border-radius: calc(8 * var(--u));
+        background: transparent;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: max(9px, calc(14 * var(--u)));
+        letter-spacing: 0.2em;
+        color: var(--ink);
+        cursor: pointer;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        white-space: nowrap;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+      }
+
+      .buy:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .buy:active {
+        transform: scale(0.97);
+      }
+
+      .buy:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      body.portrait .buy {
+        left: 50%;
+        top: calc((var(--copy-top) + 92) * var(--u));
+        transform: translateX(-50%);
+        width: calc(140 * var(--u));
+        height: calc(46 * var(--u));
+        font-size: max(9px, calc(13 * var(--u)));
+      }
+
+      body.portrait .buy:active {
+        transform: translateX(-50%) scale(0.97);
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 75% 70% at 50% 45%,
+          transparent 55%,
+          rgba(20, 10, 40, 0.22) 100%
+        );
+      }
+
+      .hero-signature {
+        position: absolute;
+        left: 50%;
+        bottom: max(12px, calc(18 * var(--u)));
+        transform: translateX(-50%);
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-signature .fx-lightleak {
+        font-size: max(11px, calc(19 * var(--u)));
+      }
+
+      body.portrait .hero-signature .fx-lightleak {
+        font-size: max(11px, calc(12 * var(--u)));
+      }
+
+      .hero-scroll-link {
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: max(9px, calc(11 * var(--u)));
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+        opacity: 0.78;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .hero-scroll-link:hover {
+        opacity: 1;
+        transform: translateY(2px);
+      }
+
+      .nav-btn {
+        position: absolute;
+        top: calc(26 * var(--u));
+        width: calc(60 * var(--u));
+        height: calc(60 * var(--u));
+        border: calc(1.5 * var(--u)) solid color-mix(in srgb, #fff 55%, transparent);
+        border-radius: calc(14 * var(--u));
+        background: transparent;
+        color: #fff;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        transition: background 0.25s ease, transform 0.15s ease;
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-btn:active {
+        transform: scale(0.96);
+      }
+
+      .nav-btn:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      .nav-btn svg {
+        width: calc(24 * var(--u));
+        height: calc(24 * var(--u));
+        display: block;
+      }
+
+      .nav-menu {
+        left: calc(40 * var(--u));
+      }
+
+      .nav-cart {
+        right: calc(40 * var(--u));
+      }
+
+      body.portrait .nav-btn {
+        top: calc(18 * var(--u));
+        width: calc(48 * var(--u));
+        height: calc(48 * var(--u));
+        border-radius: calc(12 * var(--u));
+      }
+
+      body.portrait .nav-btn svg {
+        width: calc(21 * var(--u));
+        height: calc(21 * var(--u));
+      }
+
+      body.portrait .nav-menu {
+        left: calc(18 * var(--u));
+      }
+
+      body.portrait .nav-cart {
+        right: calc(18 * var(--u));
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: calc(-5 * var(--u));
+        right: calc(-5 * var(--u));
+        min-width: calc(20 * var(--u));
+        height: calc(20 * var(--u));
+        padding: 0 calc(5 * var(--u));
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: max(10px, calc(11 * var(--u)));
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 2px 6px rgba(25, 12, 45, 0.24);
+        opacity: 0;
+        transform: scale(0.6);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .cart-badge.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* SHOP SECTION */
+      .shop-section {
+        position: relative;
+        background: color-mix(in srgb, var(--bg) 18%, #faf8f5);
+        color: #1f1926;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px);
+      }
+
+      .section-inner {
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      .shop-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+
+      .section-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .section-heading {
+        margin: 0 0 8px;
+        font-family: "Dela Gothic One", sans-serif;
+        font-weight: 400;
+        font-size: clamp(28px, 3.6vw, 44px);
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .section-sub {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(31, 25, 38, 0.72);
+        max-width: 54ch;
+      }
+
+      .shop-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .filter-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 10px;
+        background: rgba(31, 25, 38, 0.06);
+      }
+
+      .filter-tab {
+        height: 36px;
+        padding: 0 14px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: rgba(31, 25, 38, 0.72);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .filter-tab:hover {
+        color: #1f1926;
+      }
+
+      .filter-tab.active {
+        background: #ffffff;
+        color: #1f1926;
+        box-shadow: 0 1px 3px rgba(31, 25, 38, 0.1);
+      }
+
+      .filter-tab:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .bag-inline-btn {
+        height: 44px;
+        padding: 0 18px;
+        border: 1.5px solid var(--ink);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .bag-inline-btn:hover {
+        background: var(--ink);
+        color: #faf8f5;
+      }
+
+      .bag-inline-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      @media (max-width: 1020px) {
+        .shop-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .shop-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .product-card {
+        background: #ffffff;
+        border: 1px solid rgba(31, 25, 38, 0.08);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 36px rgba(31, 25, 38, 0.08);
+      }
+
+      .product-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        margin-bottom: 18px;
+        padding: 18px;
+      }
+
+      .product-img {
+        width: 74%;
+        max-width: 215px;
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: drop-shadow(0 14px 18px rgba(25, 12, 45, 0.22));
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .product-card:hover .product-img {
+        transform: scale(1.04) rotate(5deg);
+      }
+
+      .product-meta {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: rgba(31, 25, 38, 0.56);
+        margin-bottom: 6px;
+      }
+
+      .product-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .product-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #1f1926;
+      }
+
+      .product-price {
+        font-size: 16px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #1f1926;
+        flex-shrink: 0;
+      }
+
+      .product-notes {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: rgba(31, 25, 38, 0.68);
+        flex: 1;
+      }
+
+      .product-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-add-btn {
+        flex: 1;
+        height: 44px;
+        border: none;
+        border-radius: 9px;
+        background: var(--ink);
+        color: #faf8f5;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.18s ease, transform 0.15s ease;
+      }
+
+      .card-add-btn:hover {
+        opacity: 0.9;
+      }
+
+      .card-add-btn:active {
+        transform: scale(0.98);
+      }
+
+      .card-add-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .card-preview-btn {
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgba(31, 25, 38, 0.16);
+        border-radius: 9px;
+        background: transparent;
+        color: #1f1926;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+
+      .card-preview-btn:hover {
+        background: rgba(31, 25, 38, 0.05);
+        border-color: rgba(31, 25, 38, 0.3);
+      }
+
+      .card-preview-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .section-signature-bar {
+        margin-top: 52px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .section-signature-bar .fx-lightleak {
+        font-size: clamp(18px, 2.3vw, 34px);
+      }
+
+      .signature-note {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.56);
+      }
+
+      /* BUNDLE / LIMITED OFFER SECTION */
+      .offer-section {
+        position: relative;
+        background: color-mix(in srgb, var(--bg) 30%, #faf8f5);
+        color: #1f1926;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px) clamp(44px, 5vw, 64px);
+      }
+
+      .offer-card {
+        background: #ffffff;
+        border: 1px solid rgba(31, 25, 38, 0.09);
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: stretch;
+        overflow: hidden;
+      }
+
+      @media (max-width: 960px) {
+        .offer-card {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .offer-visual {
+        position: relative;
+        min-height: 380px;
+        padding: 36px 28px;
+        background: color-mix(in srgb, var(--bg) 26%, #faf8f5);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .bundle-orbit {
+        position: relative;
+        width: min(440px, 100%);
+        aspect-ratio: 1;
+      }
+
+      .bundle-ring-bg {
+        position: absolute;
+        inset: 8%;
+        border-radius: 50%;
+        border: 18px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 14px 34px rgba(25, 12, 45, 0.12), inset 0 2px 10px rgba(25, 12, 45, 0.08);
+      }
+
+      .bundle-coupe {
+        position: absolute;
+        width: 38%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 12px 16px rgba(25, 12, 45, 0.24));
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .bundle-coupe:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+        z-index: 10 !important;
+      }
+
+      .offer-content {
+        padding: clamp(28px, 4vw, 52px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .offer-list {
+        margin: 18px 0 24px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        color: rgba(31, 25, 38, 0.78);
+      }
+
+      .offer-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(31, 25, 38, 0.06);
+      }
+
+      .offer-list-name {
+        font-weight: 600;
+        color: #1f1926;
+      }
+
+      .offer-list-vessel {
+        font-size: 12px;
+        color: rgba(31, 25, 38, 0.56);
+      }
+
+      .countdown-wrap {
+        margin-bottom: 24px;
+      }
+
+      .countdown-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 360px;
+      }
+
+      .time-cell {
+        border: 1px solid rgba(31, 25, 38, 0.12);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--bg) 14%, #faf8f5);
+        padding: 10px 6px;
+        text-align: center;
+      }
+
+      .time-val {
+        display: block;
+        font-family: "Dela Gothic One", sans-serif;
+        font-size: clamp(20px, 2.4vw, 26px);
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+
+      .time-unit {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.58);
+      }
+
+      .offer-pricing {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .offer-price-now {
+        font-family: "Dela Gothic One", sans-serif;
+        font-size: 32px;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+
+      .offer-price-was {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: rgba(31, 25, 38, 0.45);
+        text-decoration: line-through;
+      }
+
+      .offer-save-note {
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(31, 25, 38, 0.72);
+      }
+
+      .offer-cta {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #faf8f5;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s ease, transform 0.15s ease;
+      }
+
+      .offer-cta:hover {
+        opacity: 0.92;
+      }
+
+      .offer-cta:active {
+        transform: scale(0.99);
+      }
+
+      .offer-cta:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .site-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .site-footer-links a,
+      .site-footer-links button {
+        color: rgba(31, 25, 38, 0.7);
+        text-decoration: none;
+        border: none;
+        background: transparent;
+        padding: 0;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        cursor: pointer;
+      }
+
+      .site-footer-links a:hover,
+      .site-footer-links button:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Drawers (Menu & Cart) */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(18, 10, 32, 0.36);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+
+      .drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: min(440px, 100vw);
+        z-index: 50;
+        background: #faf8f5;
+        color: #1f1926;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 60px rgba(18, 10, 32, 0.28);
+        transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        overscroll-behavior: contain;
+      }
+
+      .drawer-left {
+        left: 0;
+        transform: translateX(-100%);
+        border-right: 1px solid rgba(31, 25, 38, 0.08);
+      }
+
+      .drawer-right {
+        right: 0;
+        transform: translateX(100%);
+        border-left: 1px solid rgba(31, 25, 38, 0.08);
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px 20px;
+        border-bottom: 1px solid rgba(31, 25, 38, 0.08);
+        flex-shrink: 0;
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #1f1926;
+      }
+
+      .drawer-count {
+        font-variant-numeric: tabular-nums;
+        color: rgba(31, 25, 38, 0.55);
+        margin-left: 8px;
+        font-weight: 600;
+      }
+
+      .drawer-close {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(31, 25, 38, 0.14);
+        border-radius: 10px;
+        background: transparent;
+        color: #1f1926;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+
+      .drawer-close:hover {
+        background: rgba(31, 25, 38, 0.06);
+        border-color: rgba(31, 25, 38, 0.28);
+      }
+
+      .drawer-close:focus-visible {
+        outline: 2px solid #1f1926;
+        outline-offset: 2px;
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px 28px;
+      }
+
+      .drawer-intro {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(31, 25, 38, 0.72);
+      }
+
+      .menu-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .ctrl-btn {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(31, 25, 38, 0.16);
+        background: #fff;
+        color: #1f1926;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+
+      .ctrl-btn:hover {
+        background: rgba(31, 25, 38, 0.05);
+        border-color: rgba(31, 25, 38, 0.32);
+      }
+
+      .ctrl-btn:focus-visible {
+        outline: 2px solid #1f1926;
+        outline-offset: 2px;
+      }
+
+      .flavour-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .flavour-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        padding: 14px 12px;
+        border: none;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: background 0.18s ease;
+      }
+
+      .flavour-row:last-child {
+        border-bottom: 1px solid rgba(31, 25, 38, 0.08);
+      }
+
+      .flavour-row:hover {
+        background: rgba(31, 25, 38, 0.04);
+      }
+
+      .flavour-row.active {
+        background: rgba(31, 25, 38, 0.06);
+      }
+
+      .flavour-row:focus-visible {
+        outline: 2px solid #1f1926;
+        outline-offset: -2px;
+      }
+
+      .flavour-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .flavour-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .flavour-row-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+
+      .flavour-row-name {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #1f1926;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .flavour-row-price {
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #1f1926;
+        flex-shrink: 0;
+      }
+
+      .flavour-row-notes {
+        font-size: 12px;
+        line-height: 1.45;
+        color: rgba(31, 25, 38, 0.65);
+      }
+
+      .drawer-footer {
+        padding: 20px 28px 26px;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        flex-shrink: 0;
+        background: #faf8f5;
+      }
+
+      .studio-meta {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: rgba(31, 25, 38, 0.56);
+        line-height: 1.6;
+      }
+
+      /* Cart Items */
+      .cart-empty {
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .cart-empty-title {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #1f1926;
+      }
+
+      .cart-empty-copy {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(31, 25, 38, 0.65);
+      }
+
+      .cart-items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(31, 25, 38, 0.08);
+      }
+
+      .cart-item:first-child {
+        padding-top: 0;
+      }
+
+      .cart-item-img {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cart-item-name {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #1f1926;
+        margin-bottom: 2px;
+      }
+
+      .cart-item-sub {
+        font-size: 12px;
+        color: rgba(31, 25, 38, 0.6);
+        margin-bottom: 8px;
+      }
+
+      .cart-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(31, 25, 38, 0.16);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .step-btn {
+        width: 32px;
+        height: 30px;
+        border: none;
+        background: transparent;
+        color: #1f1926;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .step-btn:hover {
+        background: rgba(31, 25, 38, 0.06);
+      }
+
+      .step-qty {
+        min-width: 28px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cart-item-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .cart-item-total {
+        font-size: 14px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .remove-btn {
+        border: none;
+        background: transparent;
+        padding: 4px 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.5);
+        cursor: pointer;
+      }
+
+      .remove-btn:hover {
+        color: #1f1926;
+      }
+
+      .summary-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: rgba(31, 25, 38, 0.72);
+      }
+
+      .summary-row.total {
+        margin-top: 12px;
+        margin-bottom: 18px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        font-size: 15px;
+        font-weight: 700;
+        color: #1f1926;
+      }
+
+      .summary-val {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .primary-cta {
+        width: 100%;
+        height: 48px;
+        border: none;
+        border-radius: 8px;
+        background: #1f1926;
+        color: #faf8f5;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: opacity 0.18s ease, transform 0.15s ease;
+      }
+
+      .primary-cta:hover {
+        opacity: 0.9;
+      }
+
+      .primary-cta:active {
+        transform: scale(0.99);
+      }
+
+      .primary-cta:focus-visible {
+        outline: 2px solid #1f1926;
+        outline-offset: 2px;
+      }
+
+      .checkout-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.72);
+      }
+
+      .field-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid rgba(31, 25, 38, 0.18);
+        border-radius: 8px;
+        background: #fff;
+        color: #1f1926;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 14px;
+      }
+
+      .field-input:focus {
+        outline: none;
+        border-color: #1f1926;
+      }
+
+      .back-link {
+        align-self: flex-start;
+        border: none;
+        background: transparent;
+        padding: 0;
+        margin-bottom: 12px;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.65);
+        cursor: pointer;
+      }
+
+      .back-link:hover {
+        color: #1f1926;
+      }
+
+      .receipt-box {
+        padding: 20px;
+        border: 1px solid rgba(31, 25, 38, 0.12);
+        border-radius: 10px;
+        background: #fff;
+        margin-bottom: 20px;
+      }
+
+      .receipt-id {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(31, 25, 38, 0.55);
+        margin-bottom: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .receipt-heading {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f1926;
+      }
+
+      .receipt-detail {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: rgba(31, 25, 38, 0.72);
+      }
+
+      .floating-cart {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        width: 52px;
+        height: 52px;
+        border: 1px solid rgba(31, 25, 38, 0.14);
+        border-radius: 14px;
+        background: #1f1926;
+        color: #faf8f5;
+        z-index: 35;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(25, 12, 45, 0.22);
+        opacity: 0;
+        transform: translateY(-10px) scale(0.92);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+      }
+
+      .floating-cart.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .floating-cart:hover {
+        background: #2f263a;
+      }
+
+      .floating-cart:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .floating-cart svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      .floating-cart .cart-badge {
+        top: -6px;
+        right: -6px;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        font-size: 11px;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1.5px solid #1f1926;
+      }
+
+      .fly-coupe {
+        position: fixed;
+        left: 0;
+        top: 0;
+        margin: 0;
+        pointer-events: none;
+        z-index: 70;
+        object-fit: contain;
+        border-radius: 50%;
+        will-change: transform, opacity;
+        filter: drop-shadow(0 16px 24px rgba(25, 12, 45, 0.28));
+      }
+
+      @keyframes cart-pop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.22); }
+        100% { transform: scale(1); }
+      }
+
+      .cart-pop {
+        animation: cart-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* CHECKOUT SECTION */
+      .checkout-section {
+        position: relative;
+        background: color-mix(in srgb, var(--bg) 16%, #faf8f5);
+        color: #1f1926;
+        border-top: 1px solid rgba(31, 25, 38, 0.08);
+        padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px) clamp(44px, 5vw, 64px);
+      }
+
+      .checkout-header {
+        margin-bottom: 36px;
+      }
+
+      .checkout-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (max-width: 940px) {
+        .checkout-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .checkout-panel,
+      .summary-panel {
+        background: #ffffff;
+        border: 1px solid rgba(31, 25, 38, 0.09);
+        border-radius: 20px;
+        padding: clamp(24px, 3.5vw, 38px);
+      }
+
+      .panel-title {
+        margin: 0 0 22px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .checkout-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 600px) {
+        .checkout-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .pay-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (max-width: 520px) {
+        .pay-options {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .pay-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 14px;
+        border: 1.5px solid rgba(31, 25, 38, 0.16);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+
+      .pay-option:hover {
+        border-color: rgba(31, 25, 38, 0.36);
+      }
+
+      .pay-option input {
+        accent-color: var(--ink);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+
+      .pay-option.selected {
+        border-color: var(--ink);
+        background: color-mix(in srgb, var(--bg) 12%, #faf8f5);
+      }
+
+      .pay-option-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1f1926;
+      }
+
+      .pay-option-sub {
+        display: block;
+        font-size: 11px;
+        color: rgba(31, 25, 38, 0.6);
+        margin-top: 2px;
+      }
+
+      .checkout-submit {
+        width: 100%;
+        height: 52px;
+        margin-top: 6px;
+        border: none;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #faf8f5;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.15s ease;
+      }
+
+      .checkout-submit:hover {
+        opacity: 0.92;
+      }
+
+      .checkout-submit:active {
+        transform: scale(0.99);
+      }
+
+      .checkout-submit:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .checkout-submit:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .burst-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 80;
+      }
+
+      .burst-ring {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+        pointer-events: none;
+        z-index: 79;
+        transform: translate(-50%, -50%) scale(0.5);
+        animation: burst-ring-expand 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes burst-ring-expand {
+        0% {
+          transform: translate(-50%, -50%) scale(0.5);
+          opacity: 0.95;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(3.4);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero,
+        .drawer,
+        .drawer-backdrop,
+        .floating-cart {
+          transition: none;
+        }
+        .fx-lightleak::before,
+        .fx-lightleak::after {
+          animation: none;
+          opacity: 0.35;
+        }
+        .burst-ring {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero" id="hero" aria-label="Gelato Lab">
+      <div class="waves"></div>
+      <div class="stage" id="stage">
+        <div class="ring-shadow" id="ringShadow"></div>
+        <div class="ring" id="ring"></div>
+        <h1 class="title" id="title">GELATO LAB</h1>
+        <div class="eyebrow">ARTISAN</div>
+        <p class="flavour" id="flavour">BERRY /<br />ROSE</p>
+        <button class="buy" id="buyBtn" type="button">BUY NOW</button>
+      </div>
+      <div class="vignette"></div>
+      <div class="hero-signature">
+        <div class="fx-lightleak" data-text="Created by Muu Sayed">Created by Muu Sayed</div>
+        <a class="hero-scroll-link" href="#shop">Shop Coupes ↓</a>
+      </div>
+      <button
+        class="nav-btn nav-menu"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menuDrawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <button
+        class="nav-btn nav-cart"
+        id="cartBtn"
+        type="button"
+        aria-label="Cart"
+        aria-expanded="false"
+        aria-controls="cartDrawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" />
+          <circle cx="9.5" cy="19.5" r="1.3" />
+          <circle cx="17" cy="19.5" r="1.3" />
+        </svg>
+        <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+      </button>
+    </section>
+
+    <section class="shop-section" id="shop" aria-labelledby="shopHeading">
+      <div class="section-inner">
+        <div class="shop-header">
+          <div>
+            <div class="section-kicker">01 · The Collection</div>
+            <h2 class="section-heading" id="shopHeading">Artisan Gelato Coupes</h2>
+            <p class="section-sub">
+              Slow-churned daily in 500 ml batches and packed inside reusable glazed porcelain and stoneware bowls.
+            </p>
+          </div>
+          <div class="shop-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter flavours">
+              <button class="filter-tab active" type="button" data-filter="all" role="tab" aria-selected="true">All Flavours</button>
+              <button class="filter-tab" type="button" data-filter="fruit" role="tab" aria-selected="false">Fruit &amp; Floral</button>
+              <button class="filter-tab" type="button" data-filter="nut" role="tab" aria-selected="false">Nut &amp; Cacao</button>
+            </div>
+            <button class="bag-inline-btn" id="shopOpenBagBtn" type="button">Bag (0)</button>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <div class="section-signature-bar">
+          <div class="fx-lightleak" data-text="Created by Muu Sayed">Created by Muu Sayed</div>
+          <span class="signature-note">Small-Batch Botanicals · Free Cold Pack 900+ EGP</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-section" id="offer" aria-labelledby="offerHeading">
+      <div class="section-inner">
+        <div class="offer-card">
+          <div class="offer-visual">
+            <div class="bundle-orbit" id="bundleOrbit" aria-label="All five gelato coupes arranged together">
+              <div class="bundle-ring-bg"></div>
+            </div>
+          </div>
+
+          <div class="offer-content">
+            <div class="section-kicker">02 · Limited Tasting Flight</div>
+            <h2 class="section-heading" id="offerHeading">All Five Coupes Together</h2>
+            <p class="section-sub">
+              Bring home the complete seasonal wheel in one insulated dry-ice tasting box—all five signature bowls, ready to serve straight from the freezer.
+            </p>
+
+            <ul class="offer-list" id="offerFlavourList"></ul>
+
+            <div class="countdown-wrap">
+              <div class="countdown-label">Limited Offer Ends In</div>
+              <div class="countdown-grid" aria-live="off">
+                <div class="time-cell">
+                  <span class="time-val" id="cdDays">00</span>
+                  <span class="time-unit">Days</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-val" id="cdHours">14</span>
+                  <span class="time-unit">Hours</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-val" id="cdMins">28</span>
+                  <span class="time-unit">Mins</span>
+                </div>
+                <div class="time-cell">
+                  <span class="time-val" id="cdSecs">00</span>
+                  <span class="time-unit">Secs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="offer-pricing">
+              <span class="offer-price-now">1,360 EGP</span>
+              <span class="offer-price-was">1,700 EGP</span>
+              <span class="offer-save-note">Save 340 EGP · Free dry-ice courier included</span>
+            </div>
+
+            <button class="offer-cta" id="addBundleBtn" type="button">
+              Add All 5 Coupes to Bag · 1,360 EGP
+            </button>
+          </div>
+        </div>
+
+        <div class="section-signature-bar">
+          <div class="fx-lightleak" data-text="Created by Muu Sayed">Created by Muu Sayed</div>
+          <span class="signature-note">Limited Weekly Batch · Dry-Ice Thermal Packaging</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout-section" id="checkout" aria-labelledby="checkoutHeading">
+      <div class="section-inner">
+        <div class="checkout-header">
+          <div class="section-kicker">03 · Cold-Chain Checkout</div>
+          <h2 class="section-heading" id="checkoutHeading">Complete Your Order</h2>
+          <p class="section-sub">
+            Same-day insulated dry-ice dispatch across Greater Cairo &amp; Alexandria. Pay on delivery or by card.
+          </p>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="checkout-panel" id="checkoutPanel">
+            <h3 class="panel-title">Delivery &amp; Payment</h3>
+            <form class="checkout-form" id="pageCheckoutForm">
+              <div class="checkout-row">
+                <div>
+                  <label class="field-label" for="coName">Recipient Name</label>
+                  <input
+                    class="field-input"
+                    id="coName"
+                    name="name"
+                    type="text"
+                    required
+                    value="Muu Sayed"
+                    placeholder="Muu Sayed"
+                  />
+                </div>
+                <div>
+                  <label class="field-label" for="coPhone">Mobile Number</label>
+                  <input
+                    class="field-input"
+                    id="coPhone"
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder="010 1234 5678"
+                  />
+                </div>
+              </div>
+
+              <div class="checkout-row">
+                <div>
+                  <label class="field-label" for="coGov">Governorate</label>
+                  <select class="field-input" id="coGov" name="gov">
+                    <option value="cairo" data-fee="75">Cairo (Zamalek, Maadi, Heliopolis)</option>
+                    <option value="giza" data-fee="75">Giza (Dokki, Mohandessin, Zayed)</option>
+                    <option value="newcairo" data-fee="85">New Cairo &amp; 5th Settlement</option>
+                    <option value="alex" data-fee="110">Alexandria (Cold Express)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="coWindow">Cold-Chain Window</label>
+                  <select class="field-input" id="coWindow" name="window">
+                    <option value="Morning (10:00 – 13:00)">Morning (10:00 – 13:00)</option>
+                    <option value="Afternoon (14:00 – 18:00)">Afternoon (14:00 – 18:00)</option>
+                    <option value="Evening (19:00 – 23:00)">Evening (19:00 – 23:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="coAddress">Street Address &amp; Landmark</label>
+                <input
+                  class="field-input"
+                  id="coAddress"
+                  name="address"
+                  type="text"
+                  required
+                  placeholder="14 Brazil St, Zamalek, Cairo"
+                />
+              </div>
+
+              <div>
+                <span class="field-label">Payment Method</span>
+                <div class="pay-options" id="payOptions">
+                  <label class="pay-option selected">
+                    <input type="radio" name="payment" value="Cash on Delivery" checked />
+                    <span>
+                      <span class="pay-option-label">Cash on Delivery</span>
+                      <span class="pay-option-sub">Pay courier at your door</span>
+                    </span>
+                  </label>
+                  <label class="pay-option">
+                    <input type="radio" name="payment" value="Card / Meeza" />
+                    <span>
+                      <span class="pay-option-label">Card / Meeza</span>
+                      <span class="pay-option-sub">Wireless POS at delivery</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button class="checkout-submit" id="coSubmitBtn" type="submit">
+                Confirm Order · 0 EGP
+              </button>
+            </form>
+            <div id="coReceiptMount"></div>
+          </div>
+
+          <div class="summary-panel">
+            <h3 class="panel-title">Order Summary</h3>
+            <div id="coSummaryBody"></div>
+          </div>
+        </div>
+
+        <div class="section-signature-bar">
+          <div class="fx-lightleak" data-text="Created by Muu Sayed">Created by Muu Sayed</div>
+          <nav class="site-footer-links" aria-label="Footer navigation">
+            <a href="#hero">Tasting Wheel</a>
+            <a href="#shop">Shop Coupes</a>
+            <a href="#offer">Tasting Flight</a>
+            <a href="#checkout">Checkout</a>
+            <button id="footerOpenMenuBtn" type="button">Flavour Index</button>
+            <button id="footerOpenBagBtn" type="button">Your Bag</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
+
+    <button
+      class="floating-cart"
+      id="floatingCartBtn"
+      type="button"
+      aria-label="Open bag"
+      aria-expanded="false"
+      aria-controls="cartDrawer"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" />
+        <circle cx="9.5" cy="19.5" r="1.3" />
+        <circle cx="17" cy="19.5" r="1.3" />
+      </svg>
+      <span class="cart-badge" id="floatingCartBadge" aria-hidden="true">0</span>
+    </button>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+    <aside
+      class="drawer drawer-left"
+      id="menuDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="menuDrawerTitle"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="menuDrawerTitle">Seasonal Collection</h2>
+        <button class="drawer-close" id="closeMenuBtn" type="button" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <p class="drawer-intro">
+          Five small-batch gelato trios churned daily with botanical infusions and served in keepsake porcelain and stoneware coupes.
+        </p>
+        <div class="menu-controls">
+          <button class="ctrl-btn" id="prevFlavourBtn" type="button">Previous</button>
+          <button class="ctrl-btn" id="nextFlavourBtn" type="button">Next</button>
+          <button class="ctrl-btn" id="togglePlayBtn" type="button">Pause Wheel</button>
+        </div>
+        <ul class="flavour-list" id="flavourList"></ul>
+      </div>
+      <div class="drawer-footer">
+        <div class="studio-meta">
+          Gelato Lab Cairo · Slow-Churned Botanicals · Keepsake Coupes · Cold-Chain Courier
+        </div>
+      </div>
+    </aside>
+
+    <aside
+      class="drawer drawer-right"
+      id="cartDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartDrawerTitle"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="cartDrawerTitle">
+          Your Bag <span class="drawer-count" id="drawerCartCount">(0)</span>
+        </h2>
+        <button class="drawer-close" id="closeCartBtn" type="button" aria-label="Close cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-footer" id="cartFooter"></div>
+    </aside>
+
+    <script>
+      (() => {
+        const COUPE_FILL = 0.985;
+        const RING_URL = "assets/ring.webp";
+        const PROPS_URL = "assets/props.webp";
+
+        const RING_CX = 507.5;
+        const RING_CY = 502.5;
+        const RING_RO = 462.5;
+        const RING_RI = 354;
+        const BAND = (RING_RO + RING_RI) / 2 / RING_RO; // 0.8827027...
+
+        const PROP_BOXES = {
+          cone: [100, 63, 249, 276],
+          rasp: [405, 214, 137, 132],
+          blue: [691, 130, 186, 160],
+          spoonL: [127, 381, 234, 211],
+          spoonR: [658, 380, 233, 218],
+        };
+
+        // Harmonized berry colours (Berry/Rose + Blueberry/Lavender) & Mango golden-yellow
+        const FLAVOURS = [
+          {
+            id: "berry-rose",
+            name: "BERRY /<br>ROSE",
+            label: "Berry / Rose",
+            category: "fruit",
+            bg: "#E8A0B4",
+            ink: "#4A1F33",
+            price: 320,
+            vessel: "Ivory Fustat porcelain · thin gold rim",
+            notes: "Nile Delta raspberry, Damask rosewater petals, blackcurrant & fresh berries",
+            url: "assets/flavour-berry-rose.webp",
+          },
+          {
+            id: "pistachio-cream",
+            name: "PISTACHIO /<br>CREAM",
+            label: "Pistachio / Cream",
+            category: "nut",
+            bg: "#B8D0A8",
+            ink: "#223826",
+            price: 360,
+            vessel: "Deep burgundy glaze · gold rim",
+            notes: "Stone-ground roasted pistachio, fresh buffalo milk cream & white chocolate",
+            url: "assets/flavour-pistachio-cream.webp",
+          },
+          {
+            id: "mango-passion",
+            name: "MANGO /<br>PASSION",
+            label: "Mango / Passion",
+            category: "fruit",
+            bg: "#EBD98A",
+            ink: "#5A3216",
+            price: 320,
+            vessel: "Cobalt blue glaze · gold rim",
+            notes: "Sun-ripened Ismailia mango cubes, sweet peach & tart passion fruit",
+            url: "assets/flavour-mango-passion.webp",
+          },
+          {
+            id: "dark-choc-hazelnut",
+            name: "DARK CHOC /<br>HAZELNUT",
+            label: "Dark Choc / Hazelnut",
+            category: "nut",
+            bg: "#C49A9A",
+            ink: "#3B2222",
+            price: 360,
+            vessel: "Matte sage stoneware · gold rim",
+            notes: "72% dark cacao, roasted hazelnut & spiced Cairo espresso roast",
+            url: "assets/flavour-dark-choc-hazelnut.webp",
+          },
+          {
+            id: "blueberry-lavender",
+            name: "BLUEBERRY /<br>LAVENDER",
+            label: "Blueberry / Lavender",
+            category: "fruit",
+            bg: "#9C8FD0",
+            ink: "#2D2F63",
+            price: 340,
+            vessel: "Terracotta glaze · gold rim",
+            notes: "Wild blueberry compote, Sinai highland lavender buds & sweet lilac cream",
+            url: "assets/flavour-blueberry-lavender.webp",
+          },
+        ];
+
+        const BUNDLE_ITEM = {
+          key: "bundle",
+          label: "Complete Tasting Flight",
+          vessel: "All 5 keepsake coupes · 2.5 L total",
+          price: 1360,
+          url: FLAVOURS[0].url,
+        };
+
+        const FREE_SHIPPING_THRESHOLD = 900;
+        const SHIPPING_FEE = 75;
+
+        function formatEGP(amount) {
+          return `${Number(amount).toLocaleString("en-US")} EGP`;
+        }
+
+        function hexToRgb(hex) {
+          const n = parseInt(hex.slice(1), 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+
+        function lerpColor(c1, c2, t) {
+          const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+          const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+          const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+          return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        FLAVOURS.forEach((f) => {
+          f.rgbBg = hexToRgb(f.bg);
+          f.rgbInk = hexToRgb(f.ink);
+        });
+
+        function cubicBezier(p1x, p1y, p2x, p2y) {
+          const cx = 3 * p1x;
+          const bx = 3 * (p2x - p1x) - cx;
+          const ax = 1 - cx - bx;
+          const cy = 3 * p1y;
+          const by = 3 * (p2y - p1y) - cy;
+          const ay = 1 - cy - by;
+          const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+          const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+          const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+          return (x) => {
+            if (x <= 0) return 0;
+            if (x >= 1) return 1;
+            let t = x;
+            for (let i = 0; i < 8; i++) {
+              const err = sampleX(t) - x;
+              if (Math.abs(err) < 1e-6) break;
+              const d = sampleDX(t);
+              if (Math.abs(d) < 1e-6) break;
+              t -= err / d;
+            }
+            t = Math.max(0, Math.min(1, t));
+            return sampleY(t);
+          };
+        }
+
+        const easeTurn = cubicBezier(0.42, 0, 0.58, 1);
+
+        const root = document.documentElement;
+        const hero = document.getElementById("hero");
+        const stage = document.getElementById("stage");
+        const ringEl = document.getElementById("ring");
+        const ringShadowEl = document.getElementById("ringShadow");
+        const titleEl = document.getElementById("title");
+        const flavourEl = document.getElementById("flavour");
+        const buyBtn = document.getElementById("buyBtn");
+        const menuBtn = document.getElementById("menuBtn");
+        const cartBtn = document.getElementById("cartBtn");
+        const cartBadge = document.getElementById("cartBadge");
+        const floatingCartBtn = document.getElementById("floatingCartBtn");
+        const floatingCartBadge = document.getElementById("floatingCartBadge");
+        const shopOpenBagBtn = document.getElementById("shopOpenBagBtn");
+        const shopGrid = document.getElementById("shopGrid");
+        const bundleOrbit = document.getElementById("bundleOrbit");
+        const offerFlavourList = document.getElementById("offerFlavourList");
+        const addBundleBtn = document.getElementById("addBundleBtn");
+        const footerOpenMenuBtn = document.getElementById("footerOpenMenuBtn");
+        const footerOpenBagBtn = document.getElementById("footerOpenBagBtn");
+
+        const cdDays = document.getElementById("cdDays");
+        const cdHours = document.getElementById("cdHours");
+        const cdMins = document.getElementById("cdMins");
+        const cdSecs = document.getElementById("cdSecs");
+
+        const drawerBackdrop = document.getElementById("drawerBackdrop");
+        const menuDrawer = document.getElementById("menuDrawer");
+        const cartDrawer = document.getElementById("cartDrawer");
+        const closeMenuBtn = document.getElementById("closeMenuBtn");
+        const closeCartBtn = document.getElementById("closeCartBtn");
+        const flavourListEl = document.getElementById("flavourList");
+        const togglePlayBtn = document.getElementById("togglePlayBtn");
+        const prevFlavourBtn = document.getElementById("prevFlavourBtn");
+        const nextFlavourBtn = document.getElementById("nextFlavourBtn");
+        const drawerCartCount = document.getElementById("drawerCartCount");
+        const cartBody = document.getElementById("cartBody");
+        const cartFooter = document.getElementById("cartFooter");
+
+        const pageCheckoutForm = document.getElementById("pageCheckoutForm");
+        const coName = document.getElementById("coName");
+        const coPhone = document.getElementById("coPhone");
+        const coGov = document.getElementById("coGov");
+        const coAddress = document.getElementById("coAddress");
+        const coWindow = document.getElementById("coWindow");
+        const coSubmitBtn = document.getElementById("coSubmitBtn");
+        const coSummaryBody = document.getElementById("coSummaryBody");
+        const coReceiptMount = document.getElementById("coReceiptMount");
+        const payOptions = document.getElementById("payOptions");
+        const burstCanvas = document.getElementById("burstCanvas");
+        const burstCtx = burstCanvas ? burstCanvas.getContext("2d") : null;
+
+        const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let isReducedMotion = reducedMotionQuery.matches;
+
+        function getTimings() {
+          return isReducedMotion ? { hold: 3000, turn: 1 } : { hold: 1400, turn: 500 };
+        }
+
+        const coupes = [];
+        const props = {};
+        let layoutState = {
+          u: 1,
+          portrait: false,
+          R: 430,
+          big: 470,
+          small: 292,
+          cx: 720,
+          cy: -12,
+          D: 974,
+        };
+
+        let step = 0;
+        let currentP = 0;
+        let phaseStart = performance.now();
+        let lastFrameTime = performance.now();
+        let lastFlavourHtml = FLAVOURS[0].name;
+        let isPaused = false;
+        let manualTween = null;
+        let activeDrawer = null;
+        let activeShopFilter = "all";
+
+        // Cart state (persisted in localStorage, keys: '0'..'4' or 'bundle')
+        const CART_STORAGE_KEY = "gelato_lab_cart_v1";
+        const cart = new Map();
+        try {
+          const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+          if (Array.isArray(saved)) {
+            saved.forEach(([k, q]) => {
+              if ((k === "bundle" || FLAVOURS[Number(k)]) && Number(q) > 0) {
+                cart.set(String(k), Number(q));
+              }
+            });
+          }
+        } catch (_) {}
+
+        function persistCart() {
+          try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.from(cart.entries())));
+          } catch (_) {}
+        }
+
+        let checkoutMode = "bag"; // 'bag' | 'checkout' | 'confirmed'
+        let lastOrder = null;
+
+        function preloadImage(url) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            const done = () => resolve(img);
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            img.src = url;
+          });
+        }
+
+        function buildElements() {
+          const eyebrowEl = stage.querySelector(".eyebrow");
+
+          FLAVOURS.forEach((flavour, i) => {
+            const shadow = document.createElement("div");
+            shadow.className = "coupe-shadow";
+            stage.insertBefore(shadow, eyebrowEl);
+
+            const img = document.createElement("img");
+            img.className = "coupe";
+            img.crossOrigin = "anonymous";
+            img.alt = "";
+            img.decoding = "async";
+            img.src = flavour.url;
+            img.addEventListener("click", () => {
+              let diff = (((i - currentP) % 5) + 5) % 5;
+              if (diff >= 2.5) diff -= 5;
+              if (Math.abs(diff) > 0.35 && Math.abs(diff) < 1.6) {
+                jumpToFlavour(i);
+              }
+            });
+            stage.insertBefore(img, eyebrowEl);
+
+            coupes.push({ el: img, shadowEl: shadow, index: i });
+          });
+
+          Object.keys(PROP_BOXES).forEach((key) => {
+            const prop = document.createElement("div");
+            prop.className = "prop";
+            prop.style.backgroundImage = `url("${PROPS_URL}")`;
+            stage.insertBefore(prop, eyebrowEl);
+            props[key] = prop;
+          });
+
+          ringEl.style.backgroundImage = `url("${RING_URL}")`;
+        }
+
+        function fitTitle(u, portrait) {
+          const targetUnits = portrait ? 350 : 1062;
+          titleEl.style.fontSize = "100px";
+          const measured = titleEl.getBoundingClientRect().width;
+          if (measured > 0) {
+            const size = (100 * (targetUnits * u)) / measured;
+            titleEl.style.fontSize = `${size}px`;
+          }
+        }
+
+        function layout() {
+          const W = window.innerWidth;
+          const H = window.innerHeight;
+          const portrait = W / H < 0.9;
+          document.body.classList.toggle("portrait", portrait);
+
+          let u;
+          let sh;
+          if (portrait) {
+            u = Math.min(W / 390, H / 760);
+            sh = H / u;
+          } else {
+            u = H < 560 ? Math.min(W / 1440, H / 770) : Math.min(W / 1440, H / 900);
+            sh = 900;
+          }
+
+          root.style.setProperty("--u", `${u}px`);
+          root.style.setProperty("--hs", String(sh));
+
+          const R = portrait ? 222 : 430;
+          const big = portrait ? 262 : 470;
+          const small = portrait ? 158 : 292;
+          const stageW = portrait ? 390 : 1440;
+
+          let bowlY;
+          let copyTop = 455;
+          let titleTop = 632;
+
+          if (portrait) {
+            const stackH = big + 22 + 138 + 20 + 50;
+            const top = 82;
+            const avail = sh - 70 - top;
+            bowlY = top + Math.max(0, (avail - stackH) * 0.45) + big / 2;
+            copyTop = bowlY + big / 2 + 22;
+            titleTop = copyTop + 158;
+            root.style.setProperty("--copy-top", String(copyTop));
+            root.style.setProperty("--title-top", String(titleTop));
+          } else {
+            bowlY = 418;
+          }
+
+          const cx = stageW / 2;
+          const cy = bowlY - R;
+          const D = (2 * R) / BAND;
+          const k = D / (2 * RING_RO);
+          const ri = (D / 2) * (RING_RI / RING_RO) * u;
+          const ro = (D / 2) * u;
+
+          ringEl.style.width = `${D * u}px`;
+          ringEl.style.height = `${D * u}px`;
+          ringEl.style.backgroundSize = `${1024 * k * u}px ${1024 * k * u}px`;
+          ringEl.style.backgroundPosition = `${(D / 2 - RING_CX * k) * u}px ${(D / 2 - RING_CY * k) * u}px`;
+          const mask = `radial-gradient(circle closest-side, transparent ${ri - 1}px, #000 ${ri + 0.5}px, #000 ${ro - 1.5}px, transparent ${ro}px)`;
+          ringEl.style.maskImage = mask;
+          ringEl.style.webkitMaskImage = mask;
+
+          ringShadowEl.style.width = `${D * u}px`;
+          ringShadowEl.style.height = `${D * u}px`;
+          ringShadowEl.style.background = `radial-gradient(circle closest-side, transparent ${ri - 10 * u}px, rgba(25,12,45,.16) ${ri + 6 * u}px, rgba(25,12,45,.16) ${ro - 4 * u}px, transparent ${ro + 14 * u}px)`;
+          ringShadowEl.style.transform = `translate3d(${(cx - D / 2) * u}px, ${(cy - D / 2 + 10) * u}px, 0)`;
+
+          const tAnchor = portrait ? Math.max(titleTop, sh - 170) : 0;
+          const propSpecs = portrait
+            ? {
+                cone: [-50, bowlY + 150, 104, -14],
+                rasp: [-26, bowlY + 250, 70, 0],
+                blue: [312, bowlY + 170, 96, 0],
+                spoonL: [-44, tAnchor + 62, 150, 0],
+                spoonR: [284, tAnchor + 62, 150, 0],
+              }
+            : {
+                cone: [-34, 168, 190, -14],
+                rasp: [34, 340, 118, 0],
+                blue: [1238, 360, 168, 0],
+                spoonL: [86, 760, 210, 0],
+                spoonR: [1146, 760, 210, 0],
+              };
+
+          Object.entries(propSpecs).forEach(([key, [px, py, pw, rot]]) => {
+            const [bx, by, bw, bh] = PROP_BOXES[key];
+            const el = props[key];
+            const s = pw / bw;
+            el.style.width = `${pw * u}px`;
+            el.style.height = `${bh * s * u}px`;
+            el.style.backgroundSize = `${1024 * s * u}px ${688 * s * u}px`;
+            el.style.backgroundPosition = `${-bx * s * u}px ${-by * s * u}px`;
+            el.style.transform = `translate3d(${px * u}px, ${py * u}px, 0) rotate(${rot}deg)`;
+          });
+
+          const coupeSize = big / COUPE_FILL;
+          const shadowSize = 1.12 * big;
+          coupes.forEach(({ el, shadowEl }) => {
+            el.style.width = `${coupeSize * u}px`;
+            el.style.height = `${coupeSize * u}px`;
+            shadowEl.style.width = `${shadowSize * u}px`;
+            shadowEl.style.height = `${shadowSize * u}px`;
+          });
+
+          fitTitle(u, portrait);
+
+          layoutState = { u, portrait, R, big, small, cx, cy, D };
+          render(currentP);
+        }
+
+        function render(p) {
+          const { u, R, big, small, cx, cy, D } = layoutState;
+          const coupeSize = big / COUPE_FILL;
+          const shadowSize = 1.12 * big;
+
+          ringEl.style.transform = `translate3d(${(cx - D / 2) * u}px, ${(cy - D / 2) * u}px, 0) rotate(${p * 72}deg)`;
+
+          for (let i = 0; i < coupes.length; i++) {
+            const { el, shadowEl } = coupes[i];
+            let diff = (((i - p) % 5) + 5) % 5;
+            if (diff >= 2.5) diff -= 5;
+
+            const angleDeg = 90 - diff * 72;
+            const angleRad = (angleDeg * Math.PI) / 180;
+            const x = cx + R * Math.cos(angleRad);
+            const y = cy + R * Math.sin(angleRad);
+            const ad = Math.abs(diff);
+            const scale =
+              ad <= 1 ? 1 + (small / big - 1) * ad : small / big - (ad - 1) * 0.08;
+            const rotation = (p - i) * 72;
+            const z = 4 + Math.round(100 - ad * 20);
+
+            el.style.zIndex = String(z);
+            el.style.cursor = ad > 0.35 && ad < 1.6 ? "pointer" : "default";
+            el.style.transform = `translate3d(${(x - coupeSize / 2) * u}px, ${(y - coupeSize / 2) * u}px, 0) scale(${scale}) rotate(${rotation}deg)`;
+
+            shadowEl.style.zIndex = String(z - 1);
+            shadowEl.style.transform = `translate3d(${(x - shadowSize / 2) * u}px, ${(y - shadowSize / 2 + 0.05 * big * scale) * u}px, 0) scale(${scale})`;
+          }
+
+          const wrapped = ((p % 5) + 5) % 5;
+          const idx0 = Math.floor(wrapped) % 5;
+          const idx1 = (idx0 + 1) % 5;
+          const idx2 = (idx0 + 2) % 5;
+          const t = wrapped - Math.floor(wrapped);
+
+          const bg = lerpColor(FLAVOURS[idx0].rgbBg, FLAVOURS[idx1].rgbBg, t);
+          const ink = lerpColor(FLAVOURS[idx0].rgbInk, FLAVOURS[idx1].rgbInk, t);
+          const ink2 = lerpColor(FLAVOURS[idx1].rgbBg, FLAVOURS[idx2].rgbBg, t);
+          const ink3 = lerpColor(FLAVOURS[idx2].rgbBg, FLAVOURS[idx0].rgbBg, t);
+
+          document.body.style.background = bg;
+          root.style.setProperty("--bg", bg);
+          root.style.setProperty("--ink", ink);
+          root.style.setProperty("--ink-2", ink2);
+          root.style.setProperty("--ink-3", ink3);
+
+          if (t < 0.5) {
+            const html = FLAVOURS[idx0].name;
+            if (lastFlavourHtml !== html) {
+              flavourEl.innerHTML = html;
+              lastFlavourHtml = html;
+              syncActiveFlavourUI(idx0);
+            }
+            flavourEl.style.opacity = String(1 - 2 * t);
+            flavourEl.style.transform = `translate3d(0, ${(-2 * t * 8 * u).toFixed(2)}px, 0)`;
+          } else {
+            const html = FLAVOURS[idx1].name;
+            if (lastFlavourHtml !== html) {
+              flavourEl.innerHTML = html;
+              lastFlavourHtml = html;
+              syncActiveFlavourUI(idx1);
+            }
+            flavourEl.style.opacity = String(1 - 2 * (1 - t));
+            flavourEl.style.transform = `translate3d(0, ${(2 * (1 - t) * 8 * u).toFixed(2)}px, 0)`;
+          }
+        }
+
+        function getActiveIndex() {
+          return ((Math.round(currentP) % 5) + 5) % 5;
+        }
+
+        function jumpToFlavour(targetIndex) {
+          const base = Math.round(currentP);
+          let delta = (((targetIndex - (base % 5)) % 5) + 5) % 5;
+          if (delta > 2.5) delta -= 5;
+          if (delta === 0 && Math.abs(currentP - base) < 0.01) {
+            return;
+          }
+          const startP = currentP;
+          const endP = base + delta;
+          manualTween = {
+            startP,
+            endP,
+            targetStep: ((targetIndex % 5) + 5) % 5,
+            startTime: performance.now(),
+            duration: isReducedMotion ? 1 : 500,
+          };
+        }
+
+        function stepBy(delta) {
+          const next = (getActiveIndex() + delta + 5) % 5;
+          jumpToFlavour(next);
+        }
+
+        function tick(now) {
+          const gap = now - lastFrameTime;
+          lastFrameTime = now;
+
+          if (gap > 250) {
+            phaseStart += gap;
+            if (manualTween) {
+              manualTween.startTime += gap;
+            }
+          }
+
+          if (manualTween) {
+            const elapsed = now - manualTween.startTime;
+            const progress = Math.min(1, elapsed / manualTween.duration);
+            const eased = easeTurn(progress);
+            currentP =
+              manualTween.startP + (manualTween.endP - manualTween.startP) * eased;
+            if (progress >= 1) {
+              step = manualTween.targetStep;
+              currentP = step;
+              phaseStart = now;
+              manualTween = null;
+            }
+            render(currentP);
+          } else if (!isPaused && activeDrawer === null) {
+            const { hold, turn } = getTimings();
+            const e = now - phaseStart;
+            if (e < hold) {
+              currentP = step;
+            } else if (e < hold + turn) {
+              currentP = step + easeTurn((e - hold) / turn);
+            } else {
+              step = (step + 1) % 5;
+              phaseStart += hold + turn;
+              if (now - phaseStart > hold + turn) {
+                phaseStart = now;
+              }
+              currentP = step;
+            }
+            render(currentP);
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        // Shop Grid & Offer Showcase
+        function renderShopGrid() {
+          const items = FLAVOURS.map((f, idx) => ({ f, idx })).filter(({ f }) =>
+            activeShopFilter === "all" ? true : f.category === activeShopFilter
+          );
+
+          shopGrid.innerHTML = "";
+          items.forEach(({ f, idx }) => {
+            const card = document.createElement("article");
+            card.className = "product-card";
+            card.innerHTML = `
+              <div class="product-media" style="background: color-mix(in srgb, ${f.bg} 34%, #FAF8F5);">
+                <img class="product-img" src="${f.url}" alt="${f.label} gelato coupe" crossorigin="anonymous" loading="lazy" />
+              </div>
+              <div class="product-meta">500 ml · ${f.vessel}</div>
+              <div class="product-top">
+                <h3 class="product-title">${f.label}</h3>
+                <span class="product-price">${formatEGP(f.price)}</span>
+              </div>
+              <p class="product-notes">${f.notes}.</p>
+              <div class="product-actions">
+                <button class="card-add-btn" type="button" data-shop-add="${idx}">Add to Bag</button>
+                <button class="card-preview-btn" type="button" data-shop-preview="${idx}">Preview</button>
+              </div>
+            `;
+            shopGrid.appendChild(card);
+          });
+
+          shopGrid.querySelectorAll("[data-shop-add]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.dataset.shopAdd);
+              const card = btn.closest(".product-card");
+              const imgEl = card ? card.querySelector(".product-img") : null;
+              flyToCart(imgEl ? [imgEl] : [], () => {
+                addCartItem(String(idx));
+                pulseCartTargets();
+              });
+              btn.textContent = "Added ✓";
+              setTimeout(() => {
+                btn.textContent = "Add to Bag";
+              }, 950);
+            });
+          });
+
+          shopGrid.querySelectorAll("[data-shop-preview]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.dataset.shopPreview);
+              hero.scrollIntoView({ behavior: isReducedMotion ? "auto" : "smooth" });
+              jumpToFlavour(idx);
+            });
+          });
+        }
+
+        document.querySelectorAll("[data-filter]").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            activeShopFilter = tab.dataset.filter;
+            document.querySelectorAll("[data-filter]").forEach((t) => {
+              const isSelected = t === tab;
+              t.classList.toggle("active", isSelected);
+              t.setAttribute("aria-selected", String(isSelected));
+            });
+            renderShopGrid();
+          });
+        });
+
+        function buildOfferSection() {
+          // 5 coupes arranged in a pentagon on the tasting orbit
+          const coords = [
+            { x: 50, y: 20, z: 3 },
+            { x: 78, y: 40, z: 4 },
+            { x: 67, y: 74, z: 5 },
+            { x: 33, y: 74, z: 5 },
+            { x: 22, y: 40, z: 4 },
+          ];
+          FLAVOURS.forEach((f, idx) => {
+            const img = document.createElement("img");
+            img.className = "bundle-coupe";
+            img.src = f.url;
+            img.alt = f.label;
+            img.crossOrigin = "anonymous";
+            img.loading = "lazy";
+            img.style.left = `${coords[idx].x}%`;
+            img.style.top = `${coords[idx].y}%`;
+            img.style.zIndex = String(coords[idx].z);
+            bundleOrbit.appendChild(img);
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+              <span class="offer-list-name">0${idx + 1}. ${f.label}</span>
+              <span class="offer-list-vessel">${f.vessel}</span>
+            `;
+            offerFlavourList.appendChild(li);
+          });
+        }
+
+        function initOfferCountdown() {
+          const STORAGE_KEY = "gelato_lab_bundle_offer_end";
+          const DURATION_MS = (14 * 3600 + 28 * 60 + 45) * 1000;
+          let endTime = Number(localStorage.getItem(STORAGE_KEY) || "0");
+          if (!endTime || endTime - Date.now() < 60 * 1000) {
+            endTime = Date.now() + DURATION_MS;
+            localStorage.setItem(STORAGE_KEY, String(endTime));
+          }
+
+          function pad(n) {
+            return String(n).padStart(2, "0");
+          }
+
+          function updateCountdown() {
+            let diff = endTime - Date.now();
+            if (diff <= 0) {
+              endTime = Date.now() + DURATION_MS;
+              localStorage.setItem(STORAGE_KEY, String(endTime));
+              diff = DURATION_MS;
+            }
+            const totalSecs = Math.floor(diff / 1000);
+            const days = Math.floor(totalSecs / 86400);
+            const hours = Math.floor((totalSecs % 86400) / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+            cdDays.textContent = pad(days);
+            cdHours.textContent = pad(hours);
+            cdMins.textContent = pad(mins);
+            cdSecs.textContent = pad(secs);
+          }
+
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+        }
+
+        // Menu Drawer UI
+        function renderFlavourList() {
+          flavourListEl.innerHTML = "";
+          const active = getActiveIndex();
+          FLAVOURS.forEach((f, idx) => {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `flavour-row${idx === active ? " active" : ""}`;
+            btn.dataset.index = String(idx);
+            btn.innerHTML = `
+              <img class="flavour-thumb" src="${f.url}" alt="${f.label}" crossorigin="anonymous" />
+              <div class="flavour-meta">
+                <div class="flavour-row-top">
+                  <span class="flavour-row-name">${f.label}</span>
+                  <span class="flavour-row-price">${formatEGP(f.price)}</span>
+                </div>
+                <div class="flavour-row-notes">${f.notes} · ${f.vessel}</div>
+              </div>
+            `;
+            btn.addEventListener("click", () => {
+              jumpToFlavour(idx);
+              syncActiveFlavourUI(idx);
+            });
+            li.appendChild(btn);
+            flavourListEl.appendChild(li);
+          });
+        }
+
+        function syncActiveFlavourUI(activeIdx) {
+          const rows = flavourListEl.querySelectorAll(".flavour-row");
+          rows.forEach((row) => {
+            row.classList.toggle("active", Number(row.dataset.index) === activeIdx);
+          });
+        }
+
+        // Cart Logic
+        function getItemMeta(key) {
+          if (key === "bundle") {
+            return BUNDLE_ITEM;
+          }
+          return FLAVOURS[Number(key)];
+        }
+
+        function getSelectedGovFee() {
+          if (!coGov) return SHIPPING_FEE;
+          const opt = coGov.options[coGov.selectedIndex];
+          return opt ? Number(opt.dataset.fee || SHIPPING_FEE) : SHIPPING_FEE;
+        }
+
+        function getCartTotals() {
+          let count = 0;
+          let subtotal = 0;
+          cart.forEach((qty, key) => {
+            const item = getItemMeta(key);
+            if (!item) return;
+            count += qty;
+            subtotal += qty * item.price;
+          });
+          const fee = getSelectedGovFee();
+          const shipping =
+            subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : fee;
+          return { count, subtotal, shipping, total: subtotal + shipping };
+        }
+
+        function updateCartBadge() {
+          const { count } = getCartTotals();
+          cartBadge.textContent = String(count);
+          cartBadge.classList.toggle("visible", count > 0);
+          floatingCartBadge.textContent = String(count);
+          floatingCartBadge.classList.toggle("visible", count > 0);
+          drawerCartCount.textContent = `(${count})`;
+          shopOpenBagBtn.textContent = `Bag (${count})`;
+          renderPageCheckoutSummary();
+        }
+
+        function syncFloatingCartVisibility() {
+          const heroRect = hero.getBoundingClientRect();
+          const show = heroRect.bottom < 120 && activeDrawer === null;
+          floatingCartBtn.classList.toggle("visible", show);
+        }
+
+        function getVisibleCartTarget() {
+          const heroRect = hero.getBoundingClientRect();
+          if (heroRect.bottom >= 120) {
+            return cartBtn;
+          }
+          return floatingCartBtn;
+        }
+
+        // Refined pastel + gold-leaf burst engine
+        const burstParticles = [];
+        let burstLoopActive = false;
+
+        function sizeBurstCanvas() {
+          if (!burstCanvas) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          burstCanvas.width = Math.floor(window.innerWidth * dpr);
+          burstCanvas.height = Math.floor(window.innerHeight * dpr);
+          if (burstCtx) {
+            burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+
+        function stepBurstCanvas() {
+          if (!burstCtx || !burstCanvas) return;
+          burstCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const p = burstParticles[i];
+            p.vx *= 0.94;
+            p.vy = p.vy * 0.94 + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            p.life += 1;
+
+            const progress = p.life / p.maxLife;
+            if (progress >= 1) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+
+            const alpha = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
+            burstCtx.save();
+            burstCtx.globalAlpha = Math.max(0, alpha);
+            burstCtx.translate(p.x, p.y);
+            burstCtx.rotate(p.rot);
+            burstCtx.fillStyle = p.color;
+
+            if (p.shape === "diamond") {
+              const s = p.size;
+              burstCtx.beginPath();
+              burstCtx.moveTo(0, -s);
+              burstCtx.lineTo(s * 0.72, 0);
+              burstCtx.lineTo(0, s);
+              burstCtx.lineTo(-s * 0.72, 0);
+              burstCtx.closePath();
+              burstCtx.fill();
+            } else {
+              burstCtx.beginPath();
+              burstCtx.arc(0, 0, p.size * 0.62, 0, Math.PI * 2);
+              burstCtx.fill();
+            }
+            burstCtx.restore();
+          }
+
+          if (burstParticles.length > 0) {
+            requestAnimationFrame(stepBurstCanvas);
+          } else {
+            burstLoopActive = false;
+            burstCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+
+        function triggerBurst(x, y, count = 28, speedScale = 1) {
+          if (isReducedMotion || !burstCtx) return;
+
+          const ring = document.createElement("span");
+          ring.className = "burst-ring";
+          ring.style.left = `${x}px`;
+          ring.style.top = `${y}px`;
+          document.body.appendChild(ring);
+          ring.addEventListener("animationend", () => ring.remove(), { once: true });
+
+          const palette = [
+            "#E8A0B4",
+            "#B8D0A8",
+            "#EBD98A",
+            "#9C8FD0",
+            "#C49A9A",
+            "#FAF8F5",
+            "#D4AF37",
+            FLAVOURS[getActiveIndex()].ink,
+          ];
+
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+            const speed = (3.2 + Math.random() * 6.8) * speedScale;
+            burstParticles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.4,
+              gravity: 0.16,
+              size: 3.5 + Math.random() * 5,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.24,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              shape: Math.random() > 0.45 ? "diamond" : "dot",
+              life: 0,
+              maxLife: 36 + Math.floor(Math.random() * 20),
+            });
+          }
+
+          if (!burstLoopActive) {
+            burstLoopActive = true;
+            sizeBurstCanvas();
+            requestAnimationFrame(stepBurstCanvas);
+          }
+        }
+
+        function pulseCartTargets(burstAtTarget = true) {
+          [cartBtn, floatingCartBtn, shopOpenBagBtn].forEach((el) => {
+            el.classList.remove("cart-pop");
+            void el.offsetWidth;
+            el.classList.add("cart-pop");
+          });
+          if (burstAtTarget) {
+            const targetEl = getVisibleCartTarget();
+            if (targetEl) {
+              const r = targetEl.getBoundingClientRect();
+              triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 26, 0.95);
+            }
+          }
+        }
+
+        function flyToCart(sourceEls, onLand) {
+          const targetEl = getVisibleCartTarget();
+          const validSources = (sourceEls || []).filter(Boolean);
+          if (isReducedMotion || validSources.length === 0 || !targetEl) {
+            onLand();
+            return;
+          }
+
+          const dstRect = targetEl.getBoundingClientRect();
+          const dstCenterX = dstRect.left + dstRect.width / 2;
+          const dstCenterY = dstRect.top + dstRect.height / 2;
+
+          let remaining = validSources.length;
+
+          validSources.forEach((srcEl, index) => {
+            const srcRect = srcEl.getBoundingClientRect();
+            const clone = document.createElement("img");
+            clone.className = "fly-coupe";
+            clone.src = srcEl.currentSrc || srcEl.src;
+            clone.alt = "";
+            clone.style.width = `${srcRect.width}px`;
+            clone.style.height = `${srcRect.height}px`;
+            document.body.appendChild(clone);
+
+            const startX = srcRect.left;
+            const startY = srcRect.top;
+            const endX = dstCenterX - srcRect.width / 2;
+            const endY = dstCenterY - srcRect.height / 2;
+            const midX = startX + (endX - startX) * 0.48;
+            const midY = Math.max(20, Math.min(startY, endY) - 64);
+
+            const anim = clone.animate(
+              [
+                {
+                  transform: `translate3d(${startX}px, ${startY}px, 0) scale(1) rotate(0deg)`,
+                  opacity: 1,
+                },
+                {
+                  transform: `translate3d(${midX}px, ${midY}px, 0) scale(0.55) rotate(24deg)`,
+                  opacity: 0.96,
+                  offset: 0.45,
+                },
+                {
+                  transform: `translate3d(${endX}px, ${endY}px, 0) scale(0.14) rotate(72deg)`,
+                  opacity: 0.2,
+                },
+              ],
+              {
+                duration: 660,
+                delay: index * 60,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "forwards",
+              }
+            );
+
+            anim.onfinish = () => {
+              clone.remove();
+              remaining -= 1;
+              if (remaining === 0) {
+                onLand();
+              }
+            };
+          });
+        }
+
+        function addCartItem(key) {
+          checkoutMode = "bag";
+          if (coReceiptMount && coReceiptMount.innerHTML !== "") {
+            coReceiptMount.innerHTML = "";
+            if (pageCheckoutForm) pageCheckoutForm.style.display = "flex";
+          }
+          cart.set(key, (cart.get(key) || 0) + 1);
+          persistCart();
+          updateCartBadge();
+          renderCartDrawer();
+        }
+
+        function escapeText(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function renderPageCheckoutSummary() {
+          if (!coSummaryBody || !coSubmitBtn) return;
+          const { count, subtotal, shipping, total } = getCartTotals();
+
+          if (count === 0) {
+            const active = FLAVOURS[getActiveIndex()];
+            coSubmitBtn.disabled = true;
+            coSubmitBtn.textContent = "Add a Coupe to Confirm";
+            coSummaryBody.innerHTML = `
+              <div class="cart-empty" style="padding: 24px 0;">
+                <h4 class="cart-empty-title">No coupes selected yet</h4>
+                <p class="cart-empty-copy">
+                  Add any gelato coupe from the wheel or shop above, or start with our current featured flavour.
+                </p>
+                <button class="primary-cta" id="coQuickAddBtn" type="button">
+                  Add ${active.label} · ${formatEGP(active.price)}
+                </button>
+              </div>
+            `;
+            document.getElementById("coQuickAddBtn").addEventListener("click", (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              addCartItem(String(getActiveIndex()));
+              triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 24, 0.9);
+            });
+            return;
+          }
+
+          coSubmitBtn.disabled = false;
+          coSubmitBtn.textContent = `Confirm Order · ${formatEGP(total)}`;
+
+          let html = '<ul class="cart-items">';
+          cart.forEach((qty, key) => {
+            const item = getItemMeta(key);
+            if (!item) return;
+            html += `
+              <li class="cart-item">
+                <img class="cart-item-img" src="${item.url}" alt="${item.label}" crossorigin="anonymous" />
+                <div class="cart-item-info">
+                  <div class="cart-item-name">${item.label}</div>
+                  <div class="cart-item-sub">${item.vessel}</div>
+                  <div class="cart-stepper">
+                    <button class="step-btn" type="button" data-co-action="dec" data-key="${key}" aria-label="Decrease ${item.label} quantity">−</button>
+                    <span class="step-qty">${qty}</span>
+                    <button class="step-btn" type="button" data-co-action="inc" data-key="${key}" aria-label="Increase ${item.label} quantity">+</button>
+                  </div>
+                </div>
+                <div class="cart-item-right">
+                  <span class="cart-item-total">${formatEGP(item.price * qty)}</span>
+                  <button class="remove-btn" type="button" data-co-action="rem" data-key="${key}">Remove</button>
+                </div>
+              </li>
+            `;
+          });
+          html += "</ul>";
+
+          const remainingFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+          const shipNote =
+            remainingFree === 0
+              ? "Complimentary dry-ice courier unlocked"
+              : `Add ${formatEGP(remainingFree)} more for complimentary dry-ice courier`;
+
+          html += `
+            <div style="margin-top: 18px;">
+              <div class="summary-row">
+                <span>Subtotal (${count} item${count > 1 ? "s" : ""})</span>
+                <span class="summary-val">${formatEGP(subtotal)}</span>
+              </div>
+              <div class="summary-row">
+                <span>Dry-ice courier</span>
+                <span class="summary-val">${shipping === 0 ? "Free" : formatEGP(shipping)}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Due</span>
+                <span class="summary-val">${formatEGP(total)}</span>
+              </div>
+              <div class="studio-meta">${shipNote}</div>
+            </div>
+          `;
+          coSummaryBody.innerHTML = html;
+
+          coSummaryBody.querySelectorAll("[data-co-action]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const key = btn.dataset.key;
+              const action = btn.dataset.coAction;
+              const current = cart.get(key) || 0;
+              if (action === "inc") {
+                cart.set(key, current + 1);
+              } else if (action === "dec") {
+                if (current <= 1) cart.delete(key);
+                else cart.set(key, current - 1);
+              } else if (action === "rem") {
+                cart.delete(key);
+              }
+              persistCart();
+              updateCartBadge();
+              renderCartDrawer();
+            });
+          });
+        }
+
+        function renderCartDrawer() {
+          const { count, subtotal, shipping, total } = getCartTotals();
+
+          if (checkoutMode === "confirmed" && lastOrder) {
+            cartBody.innerHTML = `
+              <div class="receipt-box">
+                <div class="receipt-id">Order #${lastOrder.id} · Confirmed</div>
+                <h3 class="receipt-heading">Packed for cold courier</h3>
+                <p class="receipt-detail">
+                  Delivering ${lastOrder.count} gelato selection${lastOrder.count > 1 ? "s" : ""} to <strong>${lastOrder.name}</strong> (${lastOrder.phone}) at ${lastOrder.address} · ${lastOrder.window}. Payment: ${lastOrder.payment}.
+                </p>
+              </div>
+              <button class="primary-cta" id="continueShopBtn" type="button">Continue Exploring</button>
+            `;
+            cartFooter.innerHTML = `
+              <div class="studio-meta">Total: ${formatEGP(lastOrder.total)} · Kept at −18 °C</div>
+            `;
+            document.getElementById("continueShopBtn").addEventListener("click", () => {
+              checkoutMode = "bag";
+              closeDrawers();
+            });
+            return;
+          }
+
+          if (count === 0) {
+            const active = FLAVOURS[getActiveIndex()];
+            cartBody.innerHTML = `
+              <div class="cart-empty">
+                <h3 class="cart-empty-title">Your tasting bag is empty</h3>
+                <p class="cart-empty-copy">
+                  Add a 500 ml keepsake ceramic coupe or the 5-coupe tasting flight to begin your order.
+                </p>
+                <button class="primary-cta" id="addFeaturedBtn" type="button">
+                  Add ${active.label} · ${formatEGP(active.price)}
+                </button>
+              </div>
+            `;
+            cartFooter.innerHTML = `
+              <div class="studio-meta">Complimentary dry-ice courier on orders ${formatEGP(FREE_SHIPPING_THRESHOLD)}+.</div>
+            `;
+            document.getElementById("addFeaturedBtn").addEventListener("click", (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              addCartItem(String(getActiveIndex()));
+              triggerBurst(r.left + r.width / 2, r.top + r.height / 2, 22, 0.9);
+            });
+            return;
+          }
+
+          let itemsHtml = '<ul class="cart-items">';
+          cart.forEach((qty, key) => {
+            const item = getItemMeta(key);
+            if (!item) return;
+            itemsHtml += `
+              <li class="cart-item">
+                <img class="cart-item-img" src="${item.url}" alt="${item.label}" crossorigin="anonymous" />
+                <div class="cart-item-info">
+                  <div class="cart-item-name">${item.label}</div>
+                  <div class="cart-item-sub">${item.vessel}</div>
+                  <div class="cart-stepper">
+                    <button class="step-btn" type="button" data-action="dec" data-key="${key}" aria-label="Decrease ${item.label} quantity">−</button>
+                    <span class="step-qty">${qty}</span>
+                    <button class="step-btn" type="button" data-action="inc" data-key="${key}" aria-label="Increase ${item.label} quantity">+</button>
+                  </div>
+                </div>
+                <div class="cart-item-right">
+                  <span class="cart-item-total">${formatEGP(item.price * qty)}</span>
+                  <button class="remove-btn" type="button" data-action="rem" data-key="${key}">Remove</button>
+                </div>
+              </li>
+            `;
+          });
+          itemsHtml += "</ul>";
+          cartBody.innerHTML = itemsHtml;
+
+          const remainingFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+          const shipNote =
+            remainingFree === 0
+              ? "Complimentary dry-ice courier unlocked"
+              : `Add ${formatEGP(remainingFree)} more for complimentary dry-ice courier`;
+
+          cartFooter.innerHTML = `
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span class="summary-val">${formatEGP(subtotal)}</span>
+            </div>
+            <div class="summary-row">
+              <span>Dry-ice courier</span>
+              <span class="summary-val">${shipping === 0 ? "Free" : formatEGP(shipping)}</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span class="summary-val">${formatEGP(total)}</span>
+            </div>
+            <button class="primary-cta" id="proceedCheckoutBtn" type="button">Proceed to Checkout</button>
+            <div class="studio-meta" style="margin-top: 12px;">${shipNote}</div>
+          `;
+
+          cartBody.querySelectorAll("[data-action]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const key = btn.dataset.key;
+              const action = btn.dataset.action;
+              const current = cart.get(key) || 0;
+              if (action === "inc") {
+                cart.set(key, current + 1);
+              } else if (action === "dec") {
+                if (current <= 1) cart.delete(key);
+                else cart.set(key, current - 1);
+              } else if (action === "rem") {
+                cart.delete(key);
+              }
+              persistCart();
+              updateCartBadge();
+              renderCartDrawer();
+            });
+          });
+
+          document.getElementById("proceedCheckoutBtn").addEventListener("click", () => {
+            closeDrawers();
+            const checkoutSection = document.getElementById("checkout");
+            if (checkoutSection) {
+              checkoutSection.scrollIntoView({ behavior: isReducedMotion ? "auto" : "smooth" });
+              setTimeout(() => coName && coName.focus({ preventScroll: true }), 420);
+            }
+          });
+        }
+
+        function openDrawer(which) {
+          activeDrawer = which;
+          syncFloatingCartVisibility();
+          drawerBackdrop.classList.add("open");
+          drawerBackdrop.setAttribute("aria-hidden", "false");
+
+          if (which === "menu") {
+            syncActiveFlavourUI(getActiveIndex());
+            menuDrawer.classList.add("open");
+            menuDrawer.setAttribute("aria-hidden", "false");
+            cartDrawer.classList.remove("open");
+            cartDrawer.setAttribute("aria-hidden", "true");
+            menuBtn.setAttribute("aria-expanded", "true");
+            cartBtn.setAttribute("aria-expanded", "false");
+            floatingCartBtn.setAttribute("aria-expanded", "false");
+            closeMenuBtn.focus();
+          } else {
+            renderCartDrawer();
+            cartDrawer.classList.add("open");
+            cartDrawer.setAttribute("aria-hidden", "false");
+            menuDrawer.classList.remove("open");
+            menuDrawer.setAttribute("aria-hidden", "true");
+            cartBtn.setAttribute("aria-expanded", "true");
+            floatingCartBtn.setAttribute("aria-expanded", "true");
+            menuBtn.setAttribute("aria-expanded", "false");
+            closeCartBtn.focus();
+          }
+        }
+
+        function closeDrawers() {
+          const prev = activeDrawer;
+          activeDrawer = null;
+          phaseStart = performance.now();
+          syncFloatingCartVisibility();
+          drawerBackdrop.classList.remove("open");
+          drawerBackdrop.setAttribute("aria-hidden", "true");
+          menuDrawer.classList.remove("open");
+          menuDrawer.setAttribute("aria-hidden", "true");
+          cartDrawer.classList.remove("open");
+          cartDrawer.setAttribute("aria-hidden", "true");
+          menuBtn.setAttribute("aria-expanded", "false");
+          cartBtn.setAttribute("aria-expanded", "false");
+          floatingCartBtn.setAttribute("aria-expanded", "false");
+          if (prev === "menu") menuBtn.focus();
+          else if (prev === "cart") {
+            const heroRect = hero.getBoundingClientRect();
+            (heroRect.bottom >= 120 ? cartBtn : floatingCartBtn).focus();
+          }
+        }
+
+        menuBtn.addEventListener("click", () => openDrawer("menu"));
+        cartBtn.addEventListener("click", () => openDrawer("cart"));
+        floatingCartBtn.addEventListener("click", () => openDrawer("cart"));
+        shopOpenBagBtn.addEventListener("click", () => openDrawer("cart"));
+        footerOpenMenuBtn.addEventListener("click", () => openDrawer("menu"));
+        footerOpenBagBtn.addEventListener("click", () => openDrawer("cart"));
+        closeMenuBtn.addEventListener("click", closeDrawers);
+        closeCartBtn.addEventListener("click", closeDrawers);
+        drawerBackdrop.addEventListener("click", closeDrawers);
+
+        window.addEventListener("scroll", syncFloatingCartVisibility, { passive: true });
+        window.addEventListener("resize", sizeBurstCanvas);
+
+        if (coGov) {
+          coGov.addEventListener("change", () => renderPageCheckoutSummary());
+        }
+
+        if (payOptions) {
+          payOptions.querySelectorAll('input[name="payment"]').forEach((radio) => {
+            radio.addEventListener("change", () => {
+              payOptions.querySelectorAll(".pay-option").forEach((lbl) => {
+                lbl.classList.toggle("selected", lbl.contains(radio) && radio.checked);
+              });
+            });
+          });
+        }
+
+        if (pageCheckoutForm) {
+          pageCheckoutForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const { count, total } = getCartTotals();
+            if (count === 0) return;
+
+            const fd = new FormData(pageCheckoutForm);
+            const govLabel = coGov.options[coGov.selectedIndex].text;
+            lastOrder = {
+              id: `GL-${Math.floor(1000 + Math.random() * 9000)}`,
+              name: escapeText(String(fd.get("name") || "Muu Sayed").trim()),
+              phone: escapeText(String(fd.get("phone") || "").trim()),
+              address: escapeText(
+                `${String(fd.get("address") || "").trim()}, ${govLabel.split(" (")[0]}`
+              ),
+              window: escapeText(String(fd.get("window") || "Afternoon")),
+              payment: escapeText(String(fd.get("payment") || "Cash on Delivery")),
+              count,
+              total,
+            };
+
+            const btnRect = coSubmitBtn.getBoundingClientRect();
+            triggerBurst(
+              btnRect.left + btnRect.width / 2,
+              btnRect.top + btnRect.height / 2,
+              46,
+              1.35
+            );
+            setTimeout(() => {
+              triggerBurst(
+                btnRect.left + btnRect.width * 0.25,
+                btnRect.top,
+                26,
+                1.1
+              );
+              triggerBurst(
+                btnRect.left + btnRect.width * 0.75,
+                btnRect.top,
+                26,
+                1.1
+              );
+            }, 130);
+
+            cart.clear();
+            persistCart();
+            checkoutMode = "confirmed";
+            updateCartBadge();
+            renderCartDrawer();
+
+            pageCheckoutForm.style.display = "none";
+            coReceiptMount.innerHTML = `
+              <div class="receipt-box">
+                <div class="receipt-id">Order #${lastOrder.id} · Confirmed</div>
+                <h4 class="receipt-heading">Thank you, ${lastOrder.name} — Packed for Cold Courier</h4>
+                <p class="receipt-detail">
+                  Delivering ${lastOrder.count} item${lastOrder.count > 1 ? "s" : ""} to <strong>${lastOrder.address}</strong> (${lastOrder.phone}) during <strong>${lastOrder.window}</strong>.<br />
+                  Payment: <strong>${lastOrder.payment}</strong> · Total: <strong>${formatEGP(lastOrder.total)}</strong>
+                </p>
+              </div>
+              <button class="checkout-submit" id="newOrderBtn" type="button">Start Another Order</button>
+            `;
+            document.getElementById("newOrderBtn").addEventListener("click", () => {
+              coReceiptMount.innerHTML = "";
+              pageCheckoutForm.style.display = "flex";
+              checkoutMode = "bag";
+              renderPageCheckoutSummary();
+            });
+          });
+        }
+
+        togglePlayBtn.addEventListener("click", () => {
+          isPaused = !isPaused;
+          phaseStart = performance.now();
+          togglePlayBtn.textContent = isPaused ? "Resume Wheel" : "Pause Wheel";
+        });
+
+        prevFlavourBtn.addEventListener("click", () => stepBy(-1));
+        nextFlavourBtn.addEventListener("click", () => stepBy(1));
+
+        let buyFeedbackTimer = null;
+        buyBtn.addEventListener("click", () => {
+          const activeIdx = getActiveIndex();
+          const activeCoupeEl = coupes[activeIdx] ? coupes[activeIdx].el : null;
+          flyToCart(activeCoupeEl ? [activeCoupeEl] : [], () => {
+            addCartItem(String(activeIdx));
+            pulseCartTargets(true);
+          });
+          buyBtn.textContent = "ADDED ✓";
+          if (buyFeedbackTimer) clearTimeout(buyFeedbackTimer);
+          buyFeedbackTimer = setTimeout(() => {
+            buyBtn.textContent = "BUY NOW";
+          }, 1100);
+        });
+
+        let bundleFeedbackTimer = null;
+        addBundleBtn.addEventListener("click", () => {
+          const bundleImgs = Array.from(bundleOrbit.querySelectorAll(".bundle-coupe"));
+          flyToCart(bundleImgs, () => {
+            addCartItem("bundle");
+            pulseCartTargets(true);
+          });
+          addBundleBtn.textContent = "Added All 5 Coupes ✓";
+          if (bundleFeedbackTimer) clearTimeout(bundleFeedbackTimer);
+          bundleFeedbackTimer = setTimeout(() => {
+            addBundleBtn.textContent = "Add All 5 Coupes to Bag · 1,360 EGP";
+          }, 1200);
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && activeDrawer !== null) {
+            closeDrawers();
+          } else if (activeDrawer === null && e.key === "ArrowRight") {
+            stepBy(1);
+          } else if (activeDrawer === null && e.key === "ArrowLeft") {
+            stepBy(-1);
+          }
+        });
+
+        reducedMotionQuery.addEventListener("change", (e) => {
+          isReducedMotion = e.matches;
+        });
+
+        window.addEventListener("resize", layout);
+
+        async function init() {
+          const urls = [RING_URL, PROPS_URL, ...FLAVOURS.map((f) => f.url)];
+          const assetsPromise = Promise.all(urls.map(preloadImage));
+          const fontsPromise = document.fonts ? document.fonts.ready : Promise.resolve();
+          const maxWait = new Promise((r) => setTimeout(r, 4500));
+
+          await Promise.race([Promise.all([assetsPromise, fontsPromise]), maxWait]);
+          if (document.fonts) {
+            await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
+          }
+
+          buildElements();
+          renderFlavourList();
+          renderShopGrid();
+          buildOfferSection();
+          initOfferCountdown();
+          updateCartBadge();
+          layout();
+
+          if (document.fonts) {
+            document.fonts.ready.then(() => layout());
+          }
+
+          hero.classList.add("ready");
+          requestAnimationFrame((now) => {
+            phaseStart = now;
+            lastFrameTime = now;
+            requestAnimationFrame(tick);
+          });
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
